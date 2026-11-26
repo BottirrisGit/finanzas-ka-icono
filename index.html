@@ -6,7 +6,9 @@
   <title>Finanzas Ka</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.png">
-  <meta name="theme-color" content="#C9707F">
+  <meta name="theme-color" content="#C9707F" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1416" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
   <script>
     // La app real está en Apps Script (acceso solo para su dueña). Esta página solo da el ícono
     // al instalarla: abierta como app instalada (standalone) salta directo a la app.
@@ -23,6 +25,12 @@
     h1 { font-size: 1.5rem; margin: 20px 0 8px; }
     p { color: #5A4444; line-height: 1.5; }
     [hidden] { display: none !important; }
+    /* el celular en modo oscuro: la página intermedia también */
+    @media (prefers-color-scheme: dark) {
+      body { background: #1c1416; color: #f0e6e6; }
+      p { color: #ddd0d0; }
+      img { box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+    }
     .boton { display: inline-block; border: 0; font-size: 1rem; cursor: pointer; margin-top: 12px; padding: 12px 24px; border-radius: 999px;
               background: #C9707F; color: #fff; text-decoration: none; font-weight: 600; }
   </style>

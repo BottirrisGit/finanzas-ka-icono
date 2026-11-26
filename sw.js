@@ -1,6 +1,6 @@
 // Service worker: keeps the entry page and icons cached so the page also opens offline
 // (Android's installer expects a working offline page).
-const CACHE = 'finanzas-ka-v2';
+const CACHE = 'finanzas-ka-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
   'icon-maskable-192.png', 'icon-maskable-512.png'];
 
