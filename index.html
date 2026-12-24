@@ -8,6 +8,8 @@
   <link rel="icon" href="icon.png">
   <meta name="theme-color" content="#fbeee6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#211a3a" media="(prefers-color-scheme: dark)">
+  <!-- adelanta la conexión con la app mientras se ve el dibujo -->
+  <link rel="preconnect" href="https://script.google.com">
   <meta name="color-scheme" content="light dark">
   <script>
     // La app real está en Apps Script (acceso solo para su dueña). Esta página solo da el ícono
@@ -17,7 +19,12 @@
     // Mientras la app responde se ve la pantalla de inicio (de día o de noche)
     if (instalada || new URLSearchParams(location.search).has('abrir')) {
       document.documentElement.classList.add('abriendo');
-      location.replace(APP_URL);
+      // Primero se pinta el dibujo y se deja ver un momento; si se salta enseguida, Android pasa
+      // de su pantalla (ícono sobre crema) directo a la app. El dibujo sigue mientras la app responde.
+      let yendo = false;
+      const irALaApp = () => { if (!yendo) { yendo = true; location.replace(APP_URL); } };
+      addEventListener('DOMContentLoaded', () => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(irALaApp, 900))));
+      setTimeout(irALaApp, 2500); // por si el celular no avisa que ya pintó
     }
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   </script>
